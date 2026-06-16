@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { EmptyState } from '../components/common/EmptyState';
 import { ModelSelector } from '../components/common/ModelSelector';
 import { PromptCard } from '../components/common/PromptCard';
+import { StatsDashboard } from '../components/common/StatsDashboard';
 import { ModelType, PromptCategory } from '../constants/enums';
 import { usePrompt } from '../hooks/usePrompt';
 
@@ -23,6 +24,7 @@ export const PromptList = () => {
         <div><p className="eyebrow">Local prompt workspace</p><h1>Prompt 模板库</h1></div>
         <button className="primary" onClick={create}><Plus size={16} /> 新建 Prompt</button>
       </header>
+      <StatsDashboard />
       <section className="toolbar">
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索标题、描述、标签" />
         <select value={category} onChange={(event) => setCategory(event.target.value as PromptCategory | 'ALL')}>
